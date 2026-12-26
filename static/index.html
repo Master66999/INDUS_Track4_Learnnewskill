@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="en" data-theme="lavender">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GuruMantra Studio v2 — Playful Skill Academy OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bangers&family=Dela+Gothic+One&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Nunito:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="stylesheet" href="/static/comic-theme.css" />
+</head>
+<body>
+  <div class="bg-dots" aria-hidden="true"></div>
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Tactile Academy HUD -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0" title="Back to Skill Tracks">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <path d="M18 3L22.2 12.6L32.6 13.7L24.7 20.6L27 30.8L18 25.4L9 30.8L11.3 20.6L3.4 13.7L13.8 12.6L18 3Z" fill="#F59E0B" stroke="#1E1B4B" stroke-width="2.4" stroke-linejoin="round"/>
+            <circle cx="18" cy="17.5" r="3.4" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">GuruMantra <span class="v2-chip">v2</span></h1>
+          <p class="brand-sub">Multilingual Skill Academy OS</p>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <button type="button" class="cmd-trigger" id="openCmdBtn" title="Search tracks, lessons, vocab & tutor (Ctrl/Cmd+K)">
+          <span>⌕</span>
+          <span class="cmd-text">Search Academy…</span>
+          <kbd>⌘K</kbd>
+        </button>
+
+        <div class="xp-card" title="Academy XP & Level">
+          <div class="xp-top">
+            <span class="level-badge" id="levelBadge">Lvl 1</span>
+            <span class="xp-numbers"><strong id="xpValue">0</strong> XP</span>
+          </div>
+          <div class="xp-track"><div class="xp-fill" id="xpFill" style="width: 0%"></div></div>
+        </div>
+
+        <div class="streak-pill" title="Daily study streak">
+          <span aria-hidden="true">🔥</span>
+          <span id="streakCount">0</span>
+          <span class="streak-label">day</span>
+        </div>
+
+        <label class="mini-select" title="Native support language">
+          <span class="mini-label">Lang</span>
+          <select id="nativeLangSelect" aria-label="Native language">
+            <option value="hi-IN" selected>Hindi</option>
+            <option value="ta-IN">Tamil</option>
+            <option value="te-IN">Telugu</option>
+            <option value="kn-IN">Kannada</option>
+            <option value="ml-IN">Malayalam</option>
+            <option value="bn-IN">Bengali</option>
+            <option value="mr-IN">Marathi</option>
+            <option value="gu-IN">Gujarati</option>
+            <option value="pa-IN">Punjabi</option>
+            <option value="od-IN">Odia</option>
+            <option value="en-IN">English</option>
+          </select>
+        </label>
+
+        <label class="mini-select" title="Bulbul v3 mentor voice">
+          <span class="mini-label">Voice</span>
+          <select id="speakerSelect" aria-label="Mentor voice">
+            <option value="priya" selected>Priya</option>
+            <option value="ritu">Ritu</option>
+            <option value="kavya">Kavya</option>
+            <option value="ishita">Ishita</option>
+            <option value="shreya">Shreya</option>
+            <option value="shruti">Shruti</option>
+            <option value="suhani">Suhani</option>
+            <option value="kavitha">Kavitha</option>
+            <option value="roopa">Roopa</option>
+            <option value="aditya">Aditya</option>
+            <option value="rahul">Rahul</option>
+            <option value="rohan">Rohan</option>
+            <option value="kabir">Kabir</option>
+            <option value="shubh">Shubh</option>
+            <option value="mani">Mani</option>
+            <option value="tarun">Tarun</option>
+            <option value="rehan">Rehan</option>
+            <option value="anand">Anand</option>
+          </select>
+        </label>
+
+        <button type="button" class="theme-toggle" id="themeToggleBtn" title="Toggle Lavender Day / Midnight Academy">
+          <span id="themeIcon">🌙</span>
+        </button>
+
+        <span class="status-pill" id="apiStatus" title="Sarvam AI readiness">
+          <span class="status-dot"></span>
+          <span id="apiStatusText">Live</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- 6-Workspace Tactile Navigation Bar -->
+    <nav class="workspace-nav" aria-label="Academy Workspaces">
+      <div class="workspace-nav-inner">
+        <button type="button" class="ws-tab active" data-ws="tracks">🗺️ Tracks &amp; Roadmap</button>
+        <button type="button" class="ws-tab" data-ws="lesson">📖 Micro-Lesson</button>
+        <button type="button" class="ws-tab" data-ws="vocab">🃏 Vocab SM-2 <span class="ws-badge" id="dueVocabBadge" hidden>0</span></button>
+        <button type="button" class="ws-tab" data-ws="tutor">💬 Socratic Tutor</button>
+        <button type="button" class="ws-tab" data-ws="practice">🎙️ Practice &amp; Prism</button>
+        <button type="button" class="ws-tab" data-ws="analytics">🏆 Trophies &amp; Stats</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Active Track Context Strip -->
+    <div class="active-track-strip" id="activeTrackStrip">
+      <div class="ats-left">
+        <span class="ats-icon" id="atsIcon">🗣️</span>
+        <div>
+          <div class="ats-label">Active Quest <span class="ats-level" id="atsLevel">Beginner</span></div>
+          <strong class="ats-name" id="atsName">Loading Academy…</strong>
+        </div>
+      </div>
+      <div class="ats-right">
+        <span class="ats-pill" id="atsProgress">0 / 5 Stops</span>
+        <span class="ats-pill ats-xp" id="atsXp">0 XP</span>
+        <span class="ats-pill ats-cache" id="atsCacheBadge" title="SQLite cached Bulbul audio clips">🎧 0 cached</span>
+        <a class="pill-btn btn-soft btn-xs" id="quickExportMd" href="#" download>↓ .md</a>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         WORKSPACE 1: SKILL TRACKS & SVG STEPPING-STONE ROADMAP
+         ================================================================ -->
+    <section class="workspace active" id="ws-tracks">
+      <div class="bento-card">
+        <div class="card-header-row">
+          <div>
+            <span class="eyebrow">Step 1 · Your Skill Library</span>
+            <h2 class="section-heading">Pick a quest or forge a new one</h2>
+          </div>
+          <div class="inline-actions">
+            <button type="button" class="pill-btn btn-indigo btn-sm" id="openNewTrackBtn">＋ New Custom Skill</button>
+          </div>
+        </div>
+        <div class="tracks-grid" id="tracksGrid">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
+
+      <div class="bento-card roadmap-card">
+        <div class="roadmap-head">
+          <div>
+            <span class="eyebrow eyebrow-teal">Step 2 · Stepping-Stone Path</span>
+            <h2 class="section-heading" id="roadmapTitle">Your 7-Step Roadmap</h2>
+          </div>
+          <div class="roadmap-meta">
+            <span class="progress-badge" id="roadmapProgress">0 / 7 completed</span>
+            <button type="button" class="pill-btn btn-soft btn-sm" id="regenRoadmapBtn" title="Regenerate roadmap with Sarvam 105B">
+              ↻ AI Refresh Path
+            </button>
+          </div>
+        </div>
+
+        <div class="roadmap-stage">
+          <svg class="roadmap-svg" id="roadmapSvg" viewBox="0 0 1000 190" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 100 98 C 210 24, 290 24, 300 98 S 490 170, 500 98 S 690 24, 700 98 S 890 170, 900 98" class="road-shadow" />
+            <path d="M 100 92 C 210 18, 290 18, 300 92 S 490 164, 500 92 S 690 18, 700 92 S 890 164, 900 92" class="road-dashes" />
+            <path d="M 100 92 C 210 18, 290 18, 300 92 S 490 164, 500 92 S 690 18, 700 92 S 890 164, 900 92" class="road-progress" id="roadProgressPath" />
+          </svg>
+          <div class="roadmap-nodes" id="roadmapNodes"></div>
+        </div>
+
+        <div class="active-node-banner">
+          <div>
+            <span class="node-kicker" id="activeNodeKicker">Stop 1 of 5</span>
+            <h3 id="activeNodeTitle">Pick a stepping stone above</h3>
+            <p id="activeNodeGoal">Every micro-lesson takes 4–6 minutes with native script translation, audio, Socratic coaching, and Prism mastery checks.</p>
+          </div>
+          <div class="node-banner-actions">
+            <span class="keyphrase-chip" id="activeKeyPhraseChip" hidden>
+              <span class="kp-label">Say aloud:</span>
+              <strong id="activeKeyPhrase" class="indic-text"></strong>
+            </span>
+            <button type="button" class="pill-btn btn-indigo btn-sm" id="jumpToLessonBtn">Open Lesson →</button>
+            <button type="button" class="pill-btn btn-teal btn-sm" id="markCompleteBtn">✓ Complete (+35 XP)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         WORKSPACE 2: INTERACTIVE MICRO-LESSON STUDIO
+         ================================================================ -->
+    <section class="workspace" id="ws-lesson">
+      <div class="bento-grid">
+        <div class="bento-card span-7 lesson-card">
+          <div class="card-header-row">
+            <div>
+              <span class="eyebrow eyebrow-indigo">Micro-Lesson Studio · Sarvam 105B</span>
+              <h2 class="card-title" id="lessonTitle">Concept Card</h2>
+            </div>
+            <div class="inline-actions">
+              <div class="view-toggle" role="group" aria-label="Lesson view mode">
+                <button type="button" class="vt-btn active" id="viewSlidesBtn">🎞️ Slides</button>
+                <button type="button" class="vt-btn" id="viewCardBtn">📄 Full Card</button>
+              </div>
+              <button type="button" class="pill-btn btn-soft btn-sm" id="reloadLessonBtn">↻ Fresh Lesson</button>
+              <button type="button" class="pill-btn btn-marigold btn-sm speak-btn" id="speakLessonBtn">
+                <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="btn-label">🔊 Listen</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="lessonNodePicker" class="mini-node-strip"></div>
+
+          <div id="lessonLoading" class="skeleton-wrap" hidden>
+            <div class="skeleton sk-lg"></div>
+            <div class="skeleton sk-md"></div>
+            <div class="skeleton sk-md short"></div>
+            <div class="skeleton sk-box"></div>
+          </div>
+
+          <div id="lessonContent" class="lesson-body">
+            <!-- Interactive Multi-Slide Deck -->
+            <div class="slide-deck" id="lessonSlideDeck" hidden>
+              <div class="slide-top-bar">
+                <div class="slide-progress-track"><div class="slide-progress-fill" id="slideProgressFill" style="width: 16%"></div></div>
+                <span class="slide-counter" id="slideCounter">1 / 6</span>
+              </div>
+              <div class="slide-dots" id="slideDots"></div>
+
+              <div class="slide-stage" id="slideStage">
+                <span class="slide-badge" id="slideBadge">Slide 1 · The Spark</span>
+                <h3 class="slide-title" id="slideTitle">Concept Title</h3>
+                <p class="slide-body indic-text" id="slideBody"></p>
+                <pre class="slide-highlight indic-text" id="slideHighlight" hidden></pre>
+
+                <div class="slide-check-box" id="slideCheckBox" hidden>
+                  <button type="button" class="pill-btn btn-teal btn-sm" id="revealSlideAnswerBtn">👁️ Reveal Answer</button>
+                  <div class="slide-check-answer" id="slideCheckAnswer" hidden></div>
+                </div>
+              </div>
+
+              <div class="slide-nav-row">
+                <button type="button" class="pill-btn btn-soft btn-sm" id="prevSlideBtn">← Prev Slide</button>
+                <div class="slide-action-pair">
+                  <button type="button" class="pill-btn btn-marigold btn-xs speak-btn" id="speakSlideBtn">
+                    <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="btn-label">🔊 Speak Slide</span>
+                  </button>
+                  <button type="button" class="pill-btn btn-coral btn-xs" id="translateSlideBtn">🌐 Translate Slide</button>
+                </div>
+                <button type="button" class="pill-btn btn-indigo btn-sm" id="nextSlideBtn">Next Slide →</button>
+              </div>
+            </div>
+
+            <!-- Full Concept Card View -->
+            <div id="lessonFullCard">
+              <div class="lesson-hook" id="lessonHook">Select a stepping stone to load its bite-sized lesson!</div>
+              <p class="lesson-explanation" id="lessonExplanation"></p>
+
+              <div class="callout analogy-box" id="analogyBox" hidden>
+                <span class="callout-badge">💡 Everyday Analogy</span>
+                <p id="lessonAnalogy"></p>
+              </div>
+
+              <div class="callout example-box" id="exampleBox" hidden>
+                <span class="callout-badge">🧪 Worked Example</span>
+                <pre id="lessonExample"></pre>
+              </div>
+            </div>
+
+            <div class="key-terms-section" id="keyTermsSection" hidden>
+              <div class="kt-head">
+                <span>Key Terms</span>
+                <small>Translate aloud or save straight to your SM-2 Vocab Deck in 1 click</small>
+              </div>
+              <div class="key-terms-grid" id="keyTermsGrid"></div>
+            </div>
+
+            <div class="lesson-footer-cta">
+              <button type="button" class="pill-btn btn-teal btn-sm" id="lessonToPracticeBtn">Practice This Concept →</button>
+              <button type="button" class="pill-btn btn-soft btn-sm" id="lessonToTutorBtn">Ask Socratic Tutor</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mayura Translate + Transliterate + Bulbul Pace Player -->
+        <div class="bento-card span-5 localize-card">
+          <div class="card-header-row">
+            <div>
+              <span class="eyebrow eyebrow-coral">Mayura + Transliterate</span>
+              <h2 class="card-title">Bilingual Reader &amp; Audio</h2>
+            </div>
+            <span class="lang-tag" id="localizeLangBadge">Hindi · hi-IN</span>
+          </div>
+
+          <textarea
+            id="localizeInput"
+            class="tactile-input tactile-textarea"
+            rows="3"
+            placeholder="Paste any explanation or click a key term to translate & transliterate…"
+          ></textarea>
+          <div class="localize-btn-row">
+            <button type="button" class="pill-btn btn-coral btn-sm" id="localizeBtn">🌐 Translate &amp; Transliterate</button>
+            <button type="button" class="pill-btn btn-soft btn-sm" id="localizeLessonBtn">Use Hook</button>
+          </div>
+
+          <div class="localize-panels">
+            <div class="loc-panel loc-native">
+              <div class="loc-panel-head">
+                <span>Native Script (<span id="nativeScriptLabel">Hindi</span>)</span>
+                <button type="button" class="mini-audio-btn speak-btn" id="speakNativeBtn">
+                  <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="btn-label">🔊 Hear</span>
+                </button>
+              </div>
+              <p class="loc-text indic-text" id="localizedNativeText">Native script translation will appear here.</p>
+            </div>
+
+            <div class="loc-panel loc-roman">
+              <div class="loc-panel-head">
+                <span>Roman Phonetic Guide</span>
+                <span class="phonetic-tag">Read aloud</span>
+              </div>
+              <p class="loc-text roman-text" id="localizedRomanText">Phonetic transliteration shows you how to pronounce every word!</p>
+            </div>
+          </div>
+
+          <p class="loc-note" id="localizeNote" hidden></p>
+
+          <div class="audio-showcase">
+            <button type="button" class="pill-btn btn-indigo full-btn speak-btn" id="hearPronunciationBtn">
+              <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="btn-label">🔊 Play Bulbul v3 Pronunciation</span>
+            </button>
+            <label class="pace-control">
+              <span>Pace</span>
+              <input type="range" id="paceSlider" min="0.75" max="1.25" step="0.05" value="0.95" />
+              <strong id="paceValue">0.95×</strong>
+            </label>
+            <div class="cache-status-line" id="audioCacheNote">Audio clips are cached in SQLite for instant replay.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         WORKSPACE 3: VOCAB SM-2 3D FLIP DECK
+         ================================================================ -->
+    <section class="workspace" id="ws-vocab">
+      <div class="bento-grid">
+        <div class="bento-card span-8">
+          <div class="card-header-row">
+            <div>
+              <span class="eyebrow eyebrow-teal">SM-2 Spaced Repetition</span>
+              <h2 class="card-title">Bilingual Flip Deck</h2>
+            </div>
+            <div class="inline-actions">
+              <select id="vocabFilterSelect" class="tactile-select-sm" aria-label="Filter vocabulary deck">
+                <option value="track">Active Track</option>
+                <option value="all">All Tracks</option>
+                <option value="due">Due Now Only</option>
+              </select>
+              <span class="progress-badge" id="deckCounter">0 / 0</span>
+            </div>
+          </div>
+
+          <div class="flip-stage" id="flipStage">
+            <div class="flip-card" id="flipCard" role="button" tabindex="0" aria-label="Flip flashcard">
+              <div class="flip-face flip-front">
+                <span class="flip-track-tag" id="cardTrackTag">Track</span>
+                <div class="flip-term indic-text" id="cardFrontTerm">No cards in this filter</div>
+                <div class="flip-roman" id="cardFrontRoman">Add a card or click a key term in a lesson!</div>
+                <button type="button" class="pill-btn btn-marigold btn-xs speak-btn card-audio-btn" id="cardSpeakFrontBtn">
+                  <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="btn-label">🔊 Pronounce</span>
+                </button>
+                <span class="flip-hint">Click card or press <kbd>Space</kbd> to flip</span>
+              </div>
+              <div class="flip-face flip-back">
+                <span class="flip-track-tag">Meaning &amp; Usage</span>
+                <div class="flip-meaning" id="cardBackMeaning">—</div>
+                <div class="flip-native indic-text" id="cardBackNative"></div>
+                <p class="flip-usage indic-text" id="cardBackUsage"></p>
+                <div class="flip-sm2-meta" id="cardSm2Meta">Ease 2.50 · Interval 0d · Reps 0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sm2-ratings" id="sm2Ratings">
+            <button type="button" class="pill-btn sm2-btn sm2-again" data-q="1">Again <small>1d · +4 XP</small></button>
+            <button type="button" class="pill-btn sm2-btn sm2-hard" data-q="2">Hard <small>×1.2 · +10 XP</small></button>
+            <button type="button" class="pill-btn sm2-btn sm2-good" data-q="3">Good <small>SM-2 · +10 XP</small></button>
+            <button type="button" class="pill-btn sm2-btn sm2-easy" data-q="4">Easy <small>Boost · +10 XP</small></button>
+          </div>
+          <p class="kbd-tip">Keyboard: <kbd>Space</kbd> Flip · <kbd>1</kbd> Again · <kbd>2</kbd> Hard · <kbd>3</kbd> Good · <kbd>4</kbd> Easy</p>
+        </div>
+
+        <div class="bento-card span-4">
+          <div class="card-header-row">
+            <div>
+              <span class="eyebrow eyebrow-coral">Quick Add</span>
+              <h3 class="card-title">New Vocab Card</h3>
+            </div>
+          </div>
+          <form id="addVocabForm" class="stack-form">
+            <input type="text" id="vocabTermInput" class="tactile-input" placeholder="Term or phrase (e.g. धन्यवाद / Cache)" required />
+            <input type="text" id="vocabMeaningInput" class="tactile-input" placeholder="Plain-English meaning" required />
+            <input type="text" id="vocabNativeInput" class="tactile-input indic-text" placeholder="Native script (optional)" />
+            <input type="text" id="vocabRomanInput" class="tactile-input" placeholder="Roman phonetic reading (optional)" />
+            <input type="text" id="vocabUsageInput" class="tactile-input" placeholder="Short example sentence (optional)" />
+            <label class="checkbox-row">
+              <input type="checkbox" id="vocabAutoLocalize" checked />
+              <span>Auto-fill script &amp; transliteration via Mayura</span>
+            </label>
+            <button type="submit" class="pill-btn btn-indigo full-btn">＋ Save to Deck</button>
+          </form>
+        </div>
+
+        <div class="bento-card span-12">
+          <div class="card-header-row">
+            <h3 class="card-title">Deck Browser</h3>
+            <span class="muted-small" id="deckListSummary">0 cards</span>
+          </div>
+          <div class="vocab-table-wrap">
+            <table class="vocab-table">
+              <thead>
+                <tr>
+                  <th>Term</th>
+                  <th>Meaning</th>
+                  <th>Native / Roman</th>
+                  <th>Interval</th>
+                  <th>Due</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="vocabTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         WORKSPACE 4: PERSISTENT SOCRATIC TUTOR
+         ================================================================ -->
+    <section class="workspace" id="ws-tutor">
+      <div class="bento-grid">
+        <div class="bento-card span-8 tutor-workspace-card">
+          <div class="card-header-row">
+            <div>
+              <span class="eyebrow eyebrow-indigo">Persistent SQLite + FTS5 Context</span>
+              <h2 class="card-title">Socratic Mentor — <span id="tutorTrackName">GuruMantra</span></h2>
+            </div>
+            <div class="inline-actions">
+              <span class="context-badge" id="tutorContextBadge">FTS5 Ready</span>
+              <button type="button" class="pill-btn btn-soft btn-xs" id="clearChatBtn">Clear Chat</button>
+            </div>
+          </div>
+
+          <div class="chat-feed chat-feed-tall" id="chatFeed" aria-live="polite"></div>
+
+          <div class="hint-chips" id="hintChips">
+            <button type="button" class="hint-chip" data-msg="Give me a tiny hint for the active lesson.">💡 Tiny hint</button>
+            <button type="button" class="hint-chip" data-msg="Explain that with a playful everyday analogy.">✨ New analogy</button>
+            <button type="button" class="hint-chip" data-msg="Quiz me with one gentle warm-up question.">🎯 Quiz me</button>
+            <button type="button" class="hint-chip" data-msg="Add a helpful phrase cue in my native language.">🌐 Native cue</button>
+          </div>
+
+          <form class="chat-form" id="tutorForm">
+            <input type="text" id="tutorInput" class="tactile-input" placeholder="Share your reasoning or ask for a nudge…" maxlength="800" />
+            <button type="submit" class="pill-btn btn-indigo btn-sm" id="tutorSendBtn">Send</button>
+          </form>
+        </div>
+
+        <div class="bento-card span-4">
+          <span class="eyebrow eyebrow-coral">How GuruMantra Coaches</span>
+          <h3 class="card-title">Hint-First Rules</h3>
+          <ul class="coach-rules">
+            <li>🧠 <strong>SQLite Memory:</strong> Your full dialogue stays saved per track across sessions.</li>
+            <li>🔎 <strong>FTS5 Recall:</strong> Every reply pulls matching lessons &amp; vocab cards as context.</li>
+            <li>🔊 <strong>Listen Aloud:</strong> Tap <em>Hear Mentor</em> on any reply to play cached Bulbul v3 audio.</li>
+            <li>🌱 <strong>No Spoilers:</strong> You get warm nudges &amp; analogies so every "aha!" feels earned.</li>
+          </ul>
+          <div class="mentor-quick-actions">
+            <button type="button" class="pill-btn btn-coral full-btn btn-sm" id="tutorLaunchFeynmanBtn">
+              ⚡ Try Cross-Skill Feynman Challenge
+            </button>
+            <button type="button" class="pill-btn btn-soft full-btn btn-sm" id="tutorBackToLessonBtn">
+              ← Review Current Micro-Lesson
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         WORKSPACE 5: VOICE & TEXT PRACTICE LAB (+ SARVAM PRISM JUDGE)
+         ================================================================ -->
+    <section class="workspace" id="ws-practice">
+      <div class="bento-card">
+        <div class="card-header-row">
+          <div>
+            <span class="eyebrow eyebrow-teal">Practice Lab · Sarvam 105B + Prism + Saaras v4</span>
+            <h2 class="card-title">Test Mastery &amp; Unlock Rewards</h2>
+          </div>
+          <div class="lab-tabs" role="tablist">
+            <button type="button" class="lab-tab active" data-tab="write">✍️ Type Grader</button>
+            <button type="button" class="lab-tab" data-tab="speak">🎙️ Voice Check</button>
+            <button type="button" class="lab-tab" data-tab="feynman">⚡ Cross-Skill Feynman</button>
+          </div>
+        </div>
+
+        <div class="practice-layout">
+          <div class="practice-main">
+            <!-- Type Answer Pane -->
+            <div class="lab-pane active" id="paneWrite">
+              <div class="drill-prompt-card">
+                <span class="drill-label">Active Recall Challenge</span>
+                <p id="drillQuestionText">Select a lesson node to load its active recall challenge!</p>
+              </div>
+              <textarea id="practiceAnswerInput" class="tactile-input tactile-textarea" rows="4" placeholder="Write your answer in your own words (1–3 sentences)…"></textarea>
+              <div class="practice-actions">
+                <button type="button" class="pill-btn btn-teal" id="gradeBtn">⚡ Grade + Run Prism Judge</button>
+                <span class="hint-inline">Score 50+ to auto-complete this stepping stone &amp; earn XP!</span>
+              </div>
+              <div class="feedback-card" id="gradeFeedback" hidden>
+                <div class="score-row">
+                  <div class="score-ring" id="gradeScoreRing"><strong id="gradeScoreValue">0</strong><span>/100</span></div>
+                  <div class="score-summary">
+                    <span class="xp-burst" id="gradeXpBadge">+0 XP</span>
+                    <p class="fb-strength" id="gradeStrengths"></p>
+                    <p class="fb-improve" id="gradeImprovement"></p>
+                  </div>
+                </div>
+                <details class="model-answer-box">
+                  <summary>Peek at a model answer</summary>
+                  <p id="gradeModelAnswer"></p>
+                </details>
+              </div>
+            </div>
+
+            <!-- Speak & Check Pane -->
+            <div class="lab-pane" id="paneSpeak">
+              <div class="drill-prompt-card speak-prompt">
+                <div class="speak-prompt-top">
+                  <span class="drill-label">Phrase to Speak Aloud</span>
+                  <button type="button" class="mini-audio-btn speak-btn" id="playTargetPhraseBtn">
+                    <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="btn-label">🔊 Hear Target</span>
+                  </button>
+                </div>
+                <input type="text" id="expectedPhraseInput" class="tactile-input target-phrase-input indic-text" placeholder="Type or pick any phrase to practice speaking…" />
+                <div class="speak-target-meta">
+                  <label class="inline-lang-label">
+                    Language:
+                    <select id="sttLangSelect">
+                      <option value="hi-IN" selected>Hindi</option>
+                      <option value="en-IN">English (India)</option>
+                      <option value="ta-IN">Tamil</option>
+                      <option value="te-IN">Telugu</option>
+                      <option value="kn-IN">Kannada</option>
+                      <option value="ml-IN">Malayalam</option>
+                      <option value="bn-IN">Bengali</option>
+                      <option value="mr-IN">Marathi</option>
+                      <option value="gu-IN">Gujarati</option>
+                      <option value="pa-IN">Punjabi</option>
+                      <option value="od-IN">Odia</option>
+                    </select>
+                  </label>
+                  <button type="button" class="hint-chip" id="useNativeTargetBtn">Use Translated Phrase</button>
+                </div>
+              </div>
+
+              <div class="mic-stage">
+                <button type="button" class="mic-button" id="micBtn" aria-label="Start or stop voice recording">
+                  <span class="mic-ring" aria-hidden="true"></span>
+                  <span class="mic-icon" id="micIcon">🎙️</span>
+                </button>
+                <div class="mic-info">
+                  <strong id="micStatusTitle">Tap the mic and speak clearly</strong>
+                  <p id="micStatusSub">Saaras v4 transcribes Hindi, Tamil, English &amp; 10+ Indian languages</p>
+                  <div class="mic-upload-row">
+                    <span class="record-timer" id="recordTimer" hidden>0:00</span>
+                    <label class="upload-pill">
+                      📎 Upload audio file
+                      <input type="file" id="audioFileInput" accept="audio/*" hidden />
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="feedback-card" id="speakFeedback" hidden>
+                <div class="score-row">
+                  <div class="score-ring ring-coral" id="speakScoreRing"><strong id="speakScoreValue">0</strong><span>%</span></div>
+                  <div class="score-summary">
+                    <span class="xp-burst" id="speakXpBadge">+0 XP</span>
+                    <p class="heard-line"><strong>Heard:</strong> <span id="speakTranscript" class="indic-text"></span></p>
+                    <p class="fb-strength" id="speakCoachText"></p>
+                  </div>
+                </div>
+                <div class="word-pills-row" id="wordMatchPills"></div>
+              </div>
+            </div>
+
+            <!-- Cross-Skill Feynman Challenge Pane -->
+            <div class="lab-pane" id="paneFeynman">
+              <div class="drill-prompt-card feynman-prompt">
+                <span class="drill-label">Cross-Skill Feynman Challenge</span>
+                <p>Explain a concept from your active track using the mental model of a <strong>completely different skill</strong> in your academy!</p>
+              </div>
+              <div class="feynman-row">
+                <label class="field-block">
+                  <span>Concept to Explain</span>
+                  <input type="text" id="feynmanConceptInput" class="tactile-input" placeholder="e.g. Cache-aside, Zero-indexing, Polite '-iye'" />
+                </label>
+                <label class="field-block">
+                  <span>Bridge With Track</span>
+                  <select id="feynmanOtherTrackSelect" class="tactile-input"></select>
+                </label>
+              </div>
+              <textarea id="feynmanExplanationInput" class="tactile-input tactile-textarea" rows="4" placeholder="How would you explain this concept using an analogy from the second skill?"></textarea>
+              <div class="practice-actions">
+                <button type="button" class="pill-btn btn-coral" id="feynmanBtn">🔥 Judge My Bridge (+XP)</button>
+              </div>
+              <div class="feedback-card" id="feynmanFeedback" hidden>
+                <div class="score-row">
+                  <div class="score-ring ring-indigo"><strong id="feynmanScoreValue">0</strong><span>/100</span></div>
+                  <div class="score-summary">
+                    <span class="xp-burst" id="feynmanXpBadge">+0 XP</span>
+                    <strong class="bridge-title" id="feynmanBridgeTitle"></strong>
+                    <p class="fb-strength" id="feynmanStrengths"></p>
+                    <p class="fb-improve" id="feynmanGap"></p>
+                  </div>
+                </div>
+                <div class="callout analogy-box" style="margin-top:12px;">
+                  <span class="callout-badge">✨ Polished Bridge</span>
+                  <p id="feynmanRefined"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sarvam Prism Readiness-to-Advance Sidebar -->
+          <aside class="prism-panel" id="prismPanel">
+            <div class="prism-head">
+              <span class="eyebrow eyebrow-indigo">Decision Engine</span>
+              <h3>◈ Sarvam Prism Judge</h3>
+              <p class="prism-note" id="prismNote">Complete a typed, voice, or Feynman drill to inspect calibrated readiness probabilities.</p>
+            </div>
+            <div id="prismBars" class="prism-bars">
+              <div class="prism-empty">
+                <div class="prism-orbit">◈</div>
+                <p>Waiting for your next practice answer…</p>
+                <small>Measures <code>ready_next_lesson</code> (noul), <code>study_prescription</code> (choice), and <code>fluency_tier</code> (score).</small>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         WORKSPACE 6: ACADEMY TROPHY & ANALYTICS
+         ================================================================ -->
+    <section class="workspace" id="ws-analytics">
+      <div class="bento-grid">
+        <div class="bento-card span-12">
+          <div class="card-header-row">
+            <div>
+              <span class="eyebrow eyebrow-marigold">Academy Trophy Room</span>
+              <h2 class="card-title">Progress, Mastery &amp; Portable Exports</h2>
+            </div>
+            <div class="inline-actions">
+              <button type="button" class="pill-btn btn-soft btn-sm" id="exportMdBtn">↓ Export .md Handbook</button>
+              <button type="button" class="pill-btn btn-teal btn-sm" id="exportAnkiBtn">↓ Export Anki CSV</button>
+            </div>
+          </div>
+          <div class="kpi-grid" id="kpiGrid"></div>
+        </div>
+
+        <div class="bento-card span-7">
+          <div class="card-header-row">
+            <div>
+              <span class="eyebrow eyebrow-teal">16-Week Consistency</span>
+              <h3 class="card-title">Study Activity Heatmap</h3>
+            </div>
+            <span class="muted-small">Less <span class="hm-legend"><i></i><i></i><i></i><i></i><i></i></span> More</span>
+          </div>
+          <div class="heatmap-wrap" id="heatmapGrid"></div>
+        </div>
+
+        <div class="bento-card span-5">
+          <div class="card-header-row">
+            <div>
+              <span class="eyebrow eyebrow-indigo">30-Day Momentum</span>
+              <h3 class="card-title">XP Progression</h3>
+            </div>
+            <span class="progress-badge" id="xpCurveTotal">0 XP</span>
+          </div>
+          <div class="chart-wrap" id="xpChartWrap"></div>
+        </div>
+
+        <div class="bento-card span-6">
+          <div class="card-header-row">
+            <div>
+              <span class="eyebrow eyebrow-coral">Skill Mastery</span>
+              <h3 class="card-title">Track Mastery Rings</h3>
+            </div>
+          </div>
+          <div class="rings-grid" id="masteryRingsGrid"></div>
+        </div>
+
+        <div class="bento-card span-6">
+          <div class="card-header-row">
+            <div>
+              <span class="eyebrow">Practice Log</span>
+              <h3 class="card-title">Recent Attempts</h3>
+            </div>
+          </div>
+          <div class="attempts-list" id="recentAttemptsList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>
+      <strong>GuruMantra Studio v2</strong> · Track 04: Learn a New Skill · Powered by
+      <span>Sarvam 105B</span>, <span>Sarvam Prism</span>, <span>Mayura Translate</span>, <span>Bulbul v3</span> &amp; <span>Saaras v4</span>
+    </p>
+  </footer>
+
+  <!-- Custom Skill Modal -->
+  <div class="modal-backdrop" id="newTrackModal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>✨ Forge a New Skill Track</h3>
+        <button type="button" class="modal-close" id="closeNewTrackModal" aria-label="Close">×</button>
+      </div>
+      <form id="newTrackForm" class="stack-form">
+        <label class="field-block">
+          <span>What skill do you want to master?</span>
+          <input type="text" id="newSkillName" class="tactile-input" placeholder="e.g. Spoken Tamil, SQL Joins, Chess Openings, Guitar Chords" required maxlength="100" />
+        </label>
+        <div class="two-col">
+          <label class="field-block">
+            <span>Icon Emoji</span>
+            <input type="text" id="newSkillIcon" class="tactile-input" value="🚀" maxlength="6" />
+          </label>
+          <label class="field-block">
+            <span>Level</span>
+            <select id="newSkillLevel" class="tactile-input">
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </label>
+        </div>
+        <div class="two-col">
+          <label class="field-block">
+            <span>Support Language</span>
+            <select id="newSkillLang" class="tactile-input">
+              <option value="hi-IN">Hindi</option>
+              <option value="ta-IN">Tamil</option>
+              <option value="te-IN">Telugu</option>
+              <option value="kn-IN">Kannada</option>
+              <option value="ml-IN">Malayalam</option>
+              <option value="bn-IN">Bengali</option>
+              <option value="mr-IN">Marathi</option>
+              <option value="gu-IN">Gujarati</option>
+              <option value="pa-IN">Punjabi</option>
+              <option value="od-IN">Odia</option>
+              <option value="en-IN">English</option>
+            </select>
+          </label>
+          <label class="field-block">
+            <span>Accent Color</span>
+            <select id="newSkillColor" class="tactile-input">
+              <option value="#4F46E5">Indigo</option>
+              <option value="#0D9488">Teal</option>
+              <option value="#EC4899">Coral</option>
+              <option value="#F59E0B">Marigold</option>
+            </select>
+          </label>
+        </div>
+        <button type="submit" class="pill-btn btn-indigo full-btn" id="createTrackSubmitBtn">
+          ✨ Generate 7-Step AI Roadmap &amp; Save
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ⌘K Command Palette (FTS5 Search) -->
+  <div class="modal-backdrop" id="cmdModal" hidden>
+    <div class="modal-card cmd-card">
+      <div class="cmd-input-row">
+        <span class="cmd-search-icon">⌕</span>
+        <input type="text" id="cmdSearchInput" placeholder="Search tracks, lessons, vocab cards, or tutor chats…" autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div class="cmd-results" id="cmdResults"></div>
+      <div class="cmd-footer">
+        <span>Jump to: <strong>Tracks</strong> · <strong>Lesson</strong> · <strong>Vocab</strong> · <strong>Tutor</strong> · <strong>Practice</strong> · <strong>Stats</strong></span>
+        <span>SQLite FTS5</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+  <script src="/static/studio.js"></script>
+  <script src="/static/comic-fx.js"></script>
+</body>
+</html>
