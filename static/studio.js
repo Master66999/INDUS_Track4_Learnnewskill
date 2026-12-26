@@ -37,7 +37,7 @@
           <div class="chat-bubble ${isUser ? "user" : "mentor"}">
             <div class="bubble-meta">
               <span>${isUser ? "You" : "GuruMantra"}</span>
-              ${isUser ? "" : `<button type="button" class="hear-reply-btn" data-hear-msg="${idx}">🔊 Hear Mentor</button>`}
+              ${isUser ? "" : `<button type="button" class="hear-reply-btn" data-hear-msg="${idx}"> Hear Mentor</button>`}
             </div>
             <p class="indic-text">${escapeHtml(m.content)}</p>
           </div>`;
@@ -146,7 +146,7 @@
         const ans = obj.answer;
         const probs = obj.probabilities || {};
         const verdictClass = ans === true ? "yes" : ans === false ? "no" : "";
-        const verdictLabel = ans === true ? "READY ✓" : ans === false ? "PRACTICE MORE" : String(ans || "").replace(/_/g, " ");
+        const verdictLabel = ans === true ? "READY " : ans === false ? "PRACTICE MORE" : String(ans || "").replace(/_/g, " ");
         const rows = Object.entries(probs)
           .sort((a, b) => Number(b[1]) - Number(a[1]))
           .map(([k, v]) => {
@@ -201,7 +201,7 @@
       showToast(err.message, "err");
     } finally {
       btn.disabled = false;
-      btn.textContent = "⚡ Grade + Run Prism Judge";
+      btn.textContent = " Grade + Run Prism Judge";
     }
   }
 
@@ -237,7 +237,7 @@
       showToast(err.message, "err");
     } finally {
       btn.disabled = false;
-      btn.textContent = "🔥 Judge My Bridge (+XP)";
+      btn.textContent = " Judge My Bridge (+XP)";
     }
   }
 
@@ -260,7 +260,7 @@
       $("speakCoachText").textContent = res.feedback;
 
       const pills = [];
-      (res.matched_words || []).forEach((w) => pills.push(`<span class="wp hit">✓ ${escapeHtml(w)}</span>`));
+      (res.matched_words || []).forEach((w) => pills.push(`<span class="wp hit"> ${escapeHtml(w)}</span>`));
       (res.missing_words || []).forEach((w) => pills.push(`<span class="wp miss">× ${escapeHtml(w)}</span>`));
       $("wordMatchPills").innerHTML = pills.join("");
 
@@ -319,13 +319,13 @@
       const data = await apiGet("/api/analytics");
       const s = data.summary;
       $("kpiGrid").innerHTML = [
-        ["Total XP", `⚡ ${s.total_xp}`],
+        ["Total XP", ` ${s.total_xp}`],
         ["Academy Level", `Lvl ${s.level}`],
-        ["Daily Streak", `🔥 ${s.streak}d`],
+        ["Daily Streak", ` ${s.streak}d`],
         ["Study Time", `${s.total_minutes} min`],
         ["Avg Score", `${s.avg_score}%`],
         ["Vocab Mastered", `${s.vocab_mastered}/${s.vocab_total}`],
-        ["Audio Cached", `🎧 ${s.audio_cached}`],
+        ["Audio Cached", ` ${s.audio_cached}`],
       ]
         .map(([lbl, val]) => `<div class="kpi-tile"><span class="kpi-label">${lbl}</span><strong class="kpi-value">${val}</strong></div>`)
         .join("");

@@ -1444,6 +1444,68 @@ html, body {
 .toast.xp { background: var(--marigold); color: #1E1B4B; border: 2px solid #1E1B4B; }
 .toast.err { background: #EF4444; color: #FFF; }
 
+/* Beginner Quick-Start Tutorial */
+.tutorial-card { max-width: 560px; }
+.tutorial-progress-track {
+  height: 7px;
+  background: var(--card-alt);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1.5px solid var(--line);
+  margin: 10px 0 14px;
+}
+.tutorial-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--indigo), var(--teal));
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+.tutorial-lead {
+  margin: 0 0 10px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.tutorial-points {
+  margin: 0 0 14px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.tutorial-points li strong { color: var(--ink); }
+.tutorial-dots {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.tutorial-dot {
+  border: 1.5px solid var(--line-strong);
+  background: var(--card-alt);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tutorial-dot.active {
+  background: var(--indigo);
+  border-color: var(--indigo-lip);
+  color: #FFF;
+}
+.tutorial-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.tutorial-footer-right { display: flex; gap: 8px; }
+
 @media (max-width: 980px) {
   .span-8, .span-7, .span-6, .span-5, .span-4 { grid-column: span 12; }
   .practice-layout { grid-template-columns: 1fr; }

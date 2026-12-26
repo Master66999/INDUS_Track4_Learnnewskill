@@ -86,7 +86,7 @@ def init_db() -> None:
                 minutes INTEGER DEFAULT 5,
                 goal TEXT DEFAULT '',
                 key_phrase TEXT DEFAULT '',
-                status TEXT DEFAULT 'locked',
+                status TEXT DEFAULT 'active',
                 lesson_json TEXT DEFAULT '{}',
                 completed_at TEXT,
                 FOREIGN KEY (track_id) REFERENCES skill_tracks(id) ON DELETE CASCADE
@@ -186,6 +186,9 @@ def init_db() -> None:
         conn.execute("INSERT OR IGNORE INTO settings (key, value) VALUES ('preferred_language', 'hi-IN')")
         conn.execute("INSERT OR IGNORE INTO settings (key, value) VALUES ('preferred_speaker', 'priya')")
 
+        conn.execute("UPDATE lesson_nodes SET status = 'active' WHERE status = 'locked'")
+        for sid, mono in (("track_hindi", "HI"), ("track_python", "PY"), ("track_sysdesign", "SD"), ("track_finance", "FN"), ("track_tamil", "TA"), ("track_ai", "AI")):
+            conn.execute("UPDATE skill_tracks SET icon = ? WHERE id = ?", (mono, sid))
         count = conn.execute("SELECT COUNT(*) FROM skill_tracks").fetchone()[0]
         if count == 0:
             _seed_academy(conn)
@@ -260,7 +263,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
             "name": "Spoken Hindi",
             "level": "Beginner",
             "native_language": "hi-IN",
-            "icon": "🗣️",
+            "icon": "HI",
             "color": "#EC4899",
             "description": "Speak warm, natural everyday Hindi — from chai-stall greetings to confident street directions.",
             "xp": 340,
@@ -335,7 +338,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
                     "minutes": 6,
                     "goal": "Guide an auto driver smoothly using left, right, straight, and stop cues.",
                     "key_phrase": "आगे से बाएँ मुड़िए",
-                    "status": "locked",
+                    "status": "active",
                     "completed_at": None,
                     "lesson": {
                         "hook": "Three directional words — बाएँ (left), दाएँ (right), और सीधे (straight) — turn any cab or auto ride into a stress-free chat.",
@@ -357,7 +360,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
                     "minutes": 6,
                     "goal": "Talk about hobbies, weather, and invite a friend out for evening coffee.",
                     "key_phrase": "चलो शाम को मिलते हैं",
-                    "status": "locked",
+                    "status": "active",
                     "completed_at": None,
                     "lesson": {
                         "hook": "Starting a plan with 'चलो' (chalo — let's) is the warmest way to invite a friend in Hindi.",
@@ -378,7 +381,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
                     "minutes": 5,
                     "goal": "Ask for a pharmacy, charger, or Wi-Fi password calmly and politely.",
                     "key_phrase": "क्या आप मेरी मदद कर सकते हैं?",
-                    "status": "locked",
+                    "status": "active",
                     "completed_at": None,
                     "lesson": {
                         "hook": "Pair 'क्या आप...' (can you...) with 'कर सकते हैं?' at the end, and you can ask for help in any situation.",
@@ -399,7 +402,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
                     "minutes": 7,
                     "goal": "Share what you did yesterday using simple past tense markers.",
                     "key_phrase": "कल मैंने एक नई फिल्म देखी",
-                    "status": "locked",
+                    "status": "active",
                     "completed_at": None,
                     "lesson": {
                         "hook": "Once you know 'कल' (yesterday) and 'मैंने' (I did), you can tell real stories about your day!",
@@ -451,7 +454,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
             "name": "Python Basics",
             "level": "Beginner",
             "native_language": "hi-IN",
-            "icon": "🐍",
+            "icon": "PY",
             "color": "#4F46E5",
             "description": "Learn Python intuition fast — variables, loops, lists, dicts, and clean functions with playful examples.",
             "xp": 295,
@@ -525,7 +528,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
                     "minutes": 6,
                     "goal": "Automate repetitive transforms with readable `for` loops and concise comprehensions.",
                     "key_phrase": "Repeat cleanly without copy pasting",
-                    "status": "locked",
+                    "status": "active",
                     "completed_at": None,
                     "lesson": {
                         "hook": "Why write 5 lines of `.append()` when Python lets you transform a whole list in one crystal-clear line?",
@@ -546,7 +549,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
                     "minutes": 7,
                     "goal": "Package reusable logic with parameters, defaults, and explicit return values.",
                     "key_phrase": "Small functions are easy to test",
-                    "status": "locked",
+                    "status": "active",
                     "completed_at": None,
                     "lesson": {
                         "hook": "Printing inside a function shows text once — `return` hands you a value you can reuse everywhere!",
@@ -567,7 +570,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
                     "minutes": 6,
                     "goal": "Catch expected exceptions gracefully with `try/except` and `with open()`.",
                     "key_phrase": "Catch specific errors never bare except",
-                    "status": "locked",
+                    "status": "active",
                     "completed_at": None,
                     "lesson": {
                         "hook": "One missing file or bad user input shouldn't crash your whole app — `try/except` turns crashes into calm fallbacks.",
@@ -588,7 +591,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
                     "minutes": 8,
                     "goal": "Combine `json`, `pathlib`, and `if __name__ == '__main__':` into a real script.",
                     "key_phrase": "Guard your script entry point",
-                    "status": "locked",
+                    "status": "active",
                     "completed_at": None,
                     "lesson": {
                         "hook": "With `pathlib` and `json`, 15 lines of standard-library Python can power a real-world utility!",
@@ -632,7 +635,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
             "name": "System Design",
             "level": "Intermediate",
             "native_language": "hi-IN",
-            "icon": "🏗️",
+            "icon": "SD",
             "color": "#0D9488",
             "description": "Design resilient apps at scale — caching, load balancing, queues, sharding, and real trade-offs.",
             "xp": 210,
@@ -685,7 +688,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
                     "minutes": 6,
                     "goal": "Decouple slow background work so APIs stay snappy under traffic spikes.",
                     "key_phrase": "Queue slow work asynchronously",
-                    "status": "locked",
+                    "status": "active",
                     "completed_at": None,
                     "lesson": {
                         "hook": "Never make a user wait 8 seconds for an email or video job — drop it on a queue and reply in 20 ms!",
@@ -706,7 +709,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
                     "minutes": 7,
                     "goal": "Eliminate full table scans and scale read-heavy workloads cleanly.",
                     "key_phrase": "Index filters to avoid full scans",
-                    "status": "locked",
+                    "status": "active",
                     "completed_at": None,
                     "lesson": {
                         "hook": "Adding one B-Tree index can turn a 4-second table scan into a 3-millisecond lookup!",
@@ -727,7 +730,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
                     "minutes": 6,
                     "goal": "Protect APIs during bursts using token buckets and sensible fallbacks.",
                     "key_phrase": "Degrade softly instead of crashing",
-                    "status": "locked",
+                    "status": "active",
                     "completed_at": None,
                     "lesson": {
                         "hook": "During a sudden traffic spike, returning HTTP 429 or a cached fallback keeps your core service alive!",
@@ -748,7 +751,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
                     "minutes": 5,
                     "goal": "Serve static assets and cacheable API responses milliseconds away from users.",
                     "key_phrase": "Push static bytes to the edge",
-                    "status": "locked",
+                    "status": "active",
                     "completed_at": None,
                     "lesson": {
                         "hook": "Why haul a 2 MB image across continents when an Edge PoP 20 km away can serve it in 12 ms?",
@@ -769,7 +772,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
                     "minutes": 7,
                     "goal": "Diagnose production bottlenecks fast using structured logs, p95 latency, and trace IDs.",
                     "key_phrase": "Measure p95 latency not just averages",
-                    "status": "locked",
+                    "status": "active",
                     "completed_at": None,
                     "lesson": {
                         "hook": "Averages lie: if 95% of users load in 50 ms and 5% wait 8 seconds, your average looks fine while users rage-quit!",
@@ -811,7 +814,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
             "name": "Personal Finance",
             "level": "Beginner",
             "native_language": "hi-IN",
-            "icon": "💰",
+            "icon": "FN",
             "color": "#F59E0B",
             "description": "Master simple money systems — 50/30/20 budgets, emergency cushions, SIP compounding, and smart risk.",
             "xp": 185,
@@ -863,7 +866,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
                     "minutes": 5,
                     "goal": "See how small steady monthly investments outgrow late lump sums over time.",
                     "key_phrase": "Time in market beats timing market",
-                    "status": "locked",
+                    "status": "active",
                     "completed_at": None,
                     "lesson": {
                         "hook": "Starting a ₹5,000/month SIP 10 years earlier often beats investing ₹15,000/month later!",
@@ -884,7 +887,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
                     "minutes": 5,
                     "goal": "Compare nominal interest rates against rising everyday prices cleanly.",
                     "key_phrase": "Real return equals return minus inflation",
-                    "status": "locked",
+                    "status": "active",
                     "completed_at": None,
                     "lesson": {
                         "hook": "A 6% savings return when inflation is 7% actually shrinks your buying power every single year!",
@@ -905,7 +908,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
                     "minutes": 6,
                     "goal": "Prioritize paying off 36% APR credit balances before chasing 12% returns.",
                     "key_phrase": "Clear expensive debt before chasing gains",
-                    "status": "locked",
+                    "status": "active",
                     "completed_at": None,
                     "lesson": {
                         "hook": "Paying off a 36% credit card balance is a guaranteed, tax-free 36% return!",
@@ -926,7 +929,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
                     "minutes": 6,
                     "goal": "Balance equity growth, debt stability, and gold so one crash never sinks you.",
                     "key_phrase": "Never put all eggs in one asset",
-                    "status": "locked",
+                    "status": "active",
                     "completed_at": None,
                     "lesson": {
                         "hook": "Diversification means when one part of your portfolio has a bad year, another part steadies the ship.",
@@ -947,7 +950,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
                     "minutes": 6,
                     "goal": "Separate pure protection from investing so your family and wealth both stay safe.",
                     "key_phrase": "Keep insurance and investing separate",
-                    "status": "locked",
+                    "status": "active",
                     "completed_at": None,
                     "lesson": {
                         "hook": "Mixing insurance and investment in one policy usually gives you weak coverage AND weak returns.",
@@ -989,7 +992,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
             "name": "Spoken Tamil",
             "level": "Beginner",
             "native_language": "ta-IN",
-            "icon": "🌴",
+            "icon": "TA",
             "color": "#0D9488",
             "description": "Speak friendly everyday Tamil — from warm Vanakkam greetings to filter-coffee chats and directions.",
             "xp": 180,
@@ -1043,7 +1046,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
                     "minutes": 5,
                     "goal": "Ask how much something costs and handle common market numbers.",
                     "key_phrase": "இது எவ்வளவு?",
-                    "status": "locked",
+                    "status": "active",
                     "completed_at": None,
                     "lesson": {
                         "hook": "Just two words — 'இது எவ்வளவு?' (Idhu evvalavu?) — let you ask the price of anything!",
@@ -1064,7 +1067,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
                     "minutes": 5,
                     "goal": "Guide an auto or cab with left, right, straight, and stop cues.",
                     "key_phrase": "நேரா போங்க, அப்புறம் இடது பக்கம்",
-                    "status": "locked",
+                    "status": "active",
                     "completed_at": None,
                     "lesson": {
                         "hook": "Master 'நேரா' (straight), 'இடது' (left), 'வலது' (right), and 'நிறுத்துங்க' (stop) to navigate Chennai or Madurai with ease!",
@@ -1085,7 +1088,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
                     "minutes": 5,
                     "goal": "Schedule plans using today, tomorrow, morning, and evening.",
                     "key_phrase": "நாளைக்கு காலைல பார்க்கலாம்",
-                    "status": "locked",
+                    "status": "active",
                     "completed_at": None,
                     "lesson": {
                         "hook": "End any plan with 'பார்க்கலாம்' (paarkkalaam — see you / let's see) to sound like a native Tamil speaker!",
@@ -1106,7 +1109,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
                     "minutes": 5,
                     "goal": "Ask where something is and request help politely.",
                     "key_phrase": "கொஞ்சம் உதவி பண்ணுங்க",
-                    "status": "locked",
+                    "status": "active",
                     "completed_at": None,
                     "lesson": {
                         "hook": "Pair 'எங்கே இருக்கு?' (where is it?) with any place name to find your way anywhere in Tamil Nadu.",
@@ -1127,7 +1130,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
                     "minutes": 6,
                     "goal": "Compliment food, hospitality, and wrap up conversations warmly.",
                     "key_phrase": "சாப்பாடு ரொம்ப நல்லா இருக்கு!",
-                    "status": "locked",
+                    "status": "active",
                     "completed_at": None,
                     "lesson": {
                         "hook": "Saying 'ரொம்ப நல்லா இருக்கு!' (Romba nalla irukku — It's really great!) lights up every host's face.",
@@ -1169,7 +1172,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
             "name": "Applied AI & Prompting",
             "level": "Intermediate",
             "native_language": "hi-IN",
-            "icon": "🤖",
+            "icon": "AI",
             "color": "#6366F1",
             "description": "Design reliable LLM apps with structured JSON, RAG grounding, tool calling, and Sarvam AI evals.",
             "xp": 210,
@@ -1222,7 +1225,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
                     "minutes": 6,
                     "goal": "Ground model answers in your own SQLite FTS5 or vector search results.",
                     "key_phrase": "Retrieve first then generate with citations",
-                    "status": "locked",
+                    "status": "active",
                     "completed_at": None,
                     "lesson": {
                         "hook": "Instead of hoping the model memorized your docs, retrieve the top 4 matching snippets and hand them over!",
@@ -1243,7 +1246,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
                     "minutes": 7,
                     "goal": "Let models call typed functions safely with bounded retries and verification.",
                     "key_phrase": "Models decide what to call code executes safely",
-                    "status": "locked",
+                    "status": "active",
                     "completed_at": None,
                     "lesson": {
                         "hook": "An LLM with tools stops guessing math or live prices — it calls your verified Python function instead!",
@@ -1264,7 +1267,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
                     "minutes": 6,
                     "goal": "Replace vibes-based testing with calibrated probability checks and eval suites.",
                     "key_phrase": "Measure accuracy with calibrated probabilities",
-                    "status": "locked",
+                    "status": "active",
                     "completed_at": None,
                     "lesson": {
                         "hook": "Don't ship prompts on vibes — use calibrated decision models like Sarvam Prism to measure confidence!",
@@ -1285,7 +1288,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
                     "minutes": 6,
                     "goal": "Chain Saaras STT, Sarvam 105B, Mayura Translate, and Bulbul TTS with caching.",
                     "key_phrase": "Cache TTS audio for instant zero-latency replay",
-                    "status": "locked",
+                    "status": "active",
                     "completed_at": None,
                     "lesson": {
                         "hook": "A great voice tutor feels instant when you cache Bulbul TTS clips by SHA-256 hash!",
@@ -1306,7 +1309,7 @@ def _seed_academy(conn: sqlite3.Connection) -> None:
                     "minutes": 7,
                     "goal": "Protect keys, redact logs, bound token budgets, and build graceful fallbacks.",
                     "key_phrase": "Never log keys and always bound tokens",
-                    "status": "locked",
+                    "status": "active",
                     "completed_at": None,
                     "lesson": {
                         "hook": "One leaked API key or unbounded `max_tokens` loop can burn a month's budget overnight!",
@@ -1724,7 +1727,7 @@ def create_track(
         if nodes:
             for idx, item in enumerate(nodes, start=1):
                 nid = new_id("node")
-                status = "active" if idx == 1 else "locked"
+                status = "active"
                 conn.execute(
                     """
                     INSERT INTO lesson_nodes
@@ -1796,7 +1799,7 @@ def replace_roadmap_nodes(track_id: str, nodes: List[Dict[str, Any]]) -> List[Di
         created: List[Dict[str, Any]] = []
         for idx, item in enumerate(nodes, start=1):
             nid = new_id("node")
-            status = "active" if idx == 1 else "locked"
+            status = "active"
             title = str(item.get("title") or f"Step {idx}").strip()
             mins = max(3, min(15, int(item.get("minutes") or 5)))
             goal = str(item.get("goal") or "").strip()
@@ -2372,7 +2375,7 @@ def export_track_markdown(track_id: str) -> Optional[str]:
         "",
     ]
     for n in detail["nodes"]:
-        badge = "✅" if n["status"] == "completed" else ("▶️" if n["status"] == "active" else "🔒")
+        badge = "[DONE]" if n["status"] == "completed" else "[ACTIVE]"
         lines.append(f"### {badge} Stop {n['order_num']}: {n['title']} (~{n['minutes']} min)")
         lines.append(f"**Goal:** {n['goal']}  ")
         lines.append(f"**Say aloud:** `{n['key_phrase']}`")

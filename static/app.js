@@ -139,7 +139,7 @@
     document.documentElement.setAttribute("data-theme", t);
     localStorage.setItem(THEME_KEY, t);
     const icon = $("themeIcon");
-    if (icon) icon.textContent = t === "midnight" ? "☀️" : "🌙";
+    if (icon) icon.textContent = t === "midnight" ? "Light" : "Dark";
   }
 
   function initTheme() {
@@ -194,8 +194,8 @@
       const cacheNote = $("audioCacheNote");
       if (cacheNote) {
         cacheNote.textContent = res.cache_hit
-          ? "⚡ Instant replay from SQLite audio_cache!"
-          : "🎧 Synthesized via Bulbul v3 & saved to SQLite cache.";
+          ? " Instant replay from SQLite audio_cache!"
+          : " Synthesized via Bulbul v3 & saved to SQLite cache.";
       }
       audio.onended = stopAudio;
       audio.onerror = () => {
@@ -235,7 +235,7 @@
     $("xpValue").textContent = s.total_xp;
     $("xpFill").style.width = `${s.level_pct}%`;
     $("streakCount").textContent = s.streak;
-    $("atsCacheBadge").textContent = `🎧 ${s.audio_cached} cached`;
+    $("atsCacheBadge").textContent = ` ${s.audio_cached} cached`;
 
     const dueBadge = $("dueVocabBadge");
     if (dueBadge) {
@@ -245,7 +245,7 @@
 
     if (state.activeTrack) {
       const t = state.activeTrack;
-      $("atsIcon").textContent = t.icon || "✨";
+      $("atsIcon").textContent = t.icon || "";
       $("atsLevel").textContent = t.level || "Beginner";
       $("atsName").textContent = t.name;
       $("atsProgress").textContent = `${t.completed_nodes} / ${t.total_nodes} Stops`;
@@ -307,7 +307,7 @@
               <div class="tc-icon" style="border-color:${escapeHtml(t.color)}">${escapeHtml(t.icon)}</div>
               <div class="tc-actions">
                 <span class="tc-level">${escapeHtml(t.level)}</span>
-                <button type="button" class="tc-del" data-del-track="${escapeHtml(t.id)}" title="Delete track">🗑</button>
+                <button type="button" class="tc-del" data-del-track="${escapeHtml(t.id)}" title="Delete track"></button>
               </div>
             </div>
             <h3 class="tc-title">${escapeHtml(t.name)}</h3>
@@ -315,7 +315,7 @@
             <div class="tc-meter"><div class="tc-meter-fill" style="width:${t.mastery_pct}%;background:${escapeHtml(t.color)}"></div></div>
             <div class="tc-foot">
               <span>${t.completed_nodes}/${t.total_nodes} stops · ${t.mastery_pct}%</span>
-              <span>⚡ ${t.xp} XP</span>
+              <span> ${t.xp} XP</span>
             </div>
           </div>`;
       })
@@ -391,7 +391,7 @@
     wrap.innerHTML = nodes
       .map((n) => {
         const selected = state.activeNode?.id === n.id;
-        const symbol = n.status === "completed" ? "✓" : n.status === "locked" ? "🔒" : n.order_num;
+        const symbol = n.status === "completed" ? "✓" : n.order_num;
         return `
           <button type="button" class="road-node ${n.status} ${selected ? "selected" : ""}" data-node-id="${escapeHtml(n.id)}">
             <span class="node-disc">${symbol}</span>
@@ -417,7 +417,7 @@
         kpChip.hidden = true;
       }
       const mc = $("markCompleteBtn");
-      mc.textContent = n.status === "completed" ? "✓ Completed!" : "✓ Complete (+35 XP)";
+      mc.textContent = n.status === "completed" ? " Completed!" : " Complete (+35 XP)";
       mc.disabled = n.status === "completed";
     }
   }
@@ -530,7 +530,7 @@
       chkBox.hidden = false;
       chkAns.hidden = true;
       chkAns.textContent = s.check_answer || "";
-      $("revealSlideAnswerBtn").textContent = "👁️ Reveal Answer";
+      $("revealSlideAnswerBtn").textContent = " Reveal Answer";
     } else {
       chkBox.hidden = true;
     }
@@ -592,7 +592,7 @@
           <strong class="indic-text">${escapeHtml(kt.term)}</strong>
           <p>${escapeHtml(kt.meaning)}</p>
           <div class="kt-btns">
-            <button type="button" class="kt-mini-btn" data-loc-idx="${idx}">🌐 Translate</button>
+            <button type="button" class="kt-mini-btn" data-loc-idx="${idx}"> Translate</button>
             <button type="button" class="kt-mini-btn save" data-save-idx="${idx}">＋ Deck</button>
           </div>
         </div>`
@@ -622,7 +622,7 @@
             auto_localize: true,
             target_language_code: state.nativeLanguage,
           });
-          b.textContent = "✓ Saved";
+          b.textContent = " Saved";
           showToast(`Saved "${kt.term}" to SM-2 Vocab Deck!`, "xp");
           refreshOverview(true);
         } catch (err) {
@@ -704,7 +704,7 @@
       showToast(err.message, "err");
     } finally {
       btn.disabled = false;
-      btn.textContent = "🌐 Translate & Transliterate";
+      btn.textContent = " Translate & Transliterate";
     }
   }
 
@@ -735,7 +735,7 @@
     $("deckCounter").textContent = cards.length ? `${state.vocabIndex + 1} / ${cards.length}` : "0 / 0";
     if (!cards.length) {
       $("cardTrackTag").textContent = "Empty Deck";
-      $("cardFrontTerm").textContent = "All caught up! 🎉";
+      $("cardFrontTerm").textContent = "All caught up! ";
       $("cardFrontRoman").textContent = "Add a card on the right or save key terms from a lesson.";
       $("cardBackMeaning").textContent = "—";
       $("cardBackNative").textContent = "";
@@ -744,7 +744,7 @@
       return;
     }
     const c = cards[state.vocabIndex];
-    $("cardTrackTag").textContent = `${c.track_icon || "✨"} ${c.track_name || "Skill"}`;
+    $("cardTrackTag").textContent = `${c.track_icon || ""} ${c.track_name || "Skill"}`;
     $("cardFrontTerm").textContent = c.term;
     $("cardFrontRoman").textContent = c.transliteration || (c.is_due ? "Due for recall!" : `Next review in ${c.interval_days}d`);
     $("cardBackMeaning").textContent = c.meaning;
@@ -765,7 +765,7 @@
           <td><span class="indic-text">${escapeHtml(c.native_script || "—")}</span><br><small class="muted-small">${escapeHtml(c.transliteration || "")}</small></td>
           <td><code>${c.interval_days}d</code></td>
           <td><span class="due-pill ${c.is_due ? "" : "ok"}">${c.is_due ? "Due" : c.due_at.slice(5, 10)}</span></td>
-          <td><button type="button" class="tc-del" data-del-voc="${escapeHtml(c.id)}" title="Delete card">🗑</button></td>
+          <td><button type="button" class="tc-del" data-del-voc="${escapeHtml(c.id)}" title="Delete card"></button></td>
         </tr>`
       )
       .join("");
@@ -919,11 +919,11 @@
       e.preventDefault();
       const btn = $("createTrackSubmitBtn");
       btn.disabled = true;
-      btn.textContent = "✨ Building AI Roadmap…";
+      btn.textContent = " Building AI Roadmap…";
       try {
         const res = await apiPost("/api/roadmap", {
           skill: $("newSkillName").value.trim(),
-          icon: $("newSkillIcon").value.trim() || "✨",
+          icon: $("newSkillIcon").value.trim() || "SK",
           level: $("newSkillLevel").value,
           native_language: $("newSkillLang").value,
           color: $("newSkillColor").value,
@@ -939,7 +939,7 @@
         showToast(err.message, "err");
       } finally {
         btn.disabled = false;
-        btn.textContent = "✨ Generate 7-Step AI Roadmap & Save";
+        btn.textContent = " Generate 7-Step AI Roadmap & Save";
       }
     });
 
@@ -969,7 +969,7 @@
       const ans = $("slideCheckAnswer");
       if (!ans) return;
       ans.hidden = !ans.hidden;
-      $("revealSlideAnswerBtn").textContent = ans.hidden ? "👁️ Reveal Answer" : "🙈 Hide Answer";
+      $("revealSlideAnswerBtn").textContent = ans.hidden ? " Reveal Answer" : " Hide Answer";
     });
     $("speakSlideBtn")?.addEventListener("click", (e) => {
       const slides = getLessonSlides(state.activeLesson);
@@ -1046,6 +1046,102 @@
       }
     });
 
+    // Beginner Tutorial Modal
+    const TUTORIAL_KEY = "gurumantra_tutorial_done";
+    const TUTORIAL_STEPS = [
+      {
+        badge: "Step 1 of 4 · Tracks & Roadmap",
+        title: "Pick Any Skill Track & Step",
+        desc: "Every skill track and all 7 stepping stones are unlocked so you can explore freely at your own pace.",
+        points: [
+          "Click any track card (Spoken Hindi, Python, System Design, Personal Finance, Spoken Tamil, Applied AI) or create your own with + New Custom Skill.",
+          "Click any numbered step on the roadmap and press Open Lesson to jump straight in.",
+        ],
+      },
+      {
+        badge: "Step 2 of 4 · Micro-Lesson Studio",
+        title: "Learn with 6-Slide Lessons & Audio",
+        desc: "Each lesson is broken into 6 short slides: Spark, Core Concept, Analogy, Worked Example, Quick Check, and Key Takeaways.",
+        points: [
+          "Use Prev / Next or Left / Right arrow keys to move through slides, or switch to Full Card anytime.",
+          "Use Translate & Transliterate on the right to read in your language and hear natural pronunciation.",
+        ],
+      },
+      {
+        badge: "Step 3 of 4 · Vocab, Tutor & Practice",
+        title: "Practice, Flashcards & Socratic Tutor",
+        desc: "Lock in what you learn using three simple practice tools in the top tabs.",
+        points: [
+          "Vocab SM-2: Press Space to flip a flashcard and 1–4 to rate how well you remembered it.",
+          "Socratic Tutor & Practice: Ask for gentle hints, answer quick drills, or test your speaking.",
+        ],
+      },
+      {
+        badge: "Step 4 of 4 · Search & Progress",
+        title: "Track Your XP & Search Anything",
+        desc: "Stay consistent with daily streaks, XP levels, and instant search across the whole academy.",
+        points: [
+          "Press Ctrl+K (or Cmd+K) anytime to search tracks, lessons, flashcards, and tutor notes.",
+          "Need a refresher later? Click Guide in the top bar anytime to reopen this walkthrough.",
+        ],
+      },
+    ];
+    let tutorialStep = 0;
+
+    function renderTutorialStep() {
+      const s = TUTORIAL_STEPS[tutorialStep];
+      if (!s) return;
+      $("tutorialStepBadge").textContent = s.badge;
+      $("tutorialTitle").textContent = s.title;
+      $("tutorialDesc").textContent = s.desc;
+      $("tutorialPoints").innerHTML = s.points.map((pt) => `<li>${escapeHtml(pt)}</li>`).join("");
+      $("tutorialProgressFill").style.width = `${Math.round(((tutorialStep + 1) / TUTORIAL_STEPS.length) * 100)}%`;
+      $("tutorialPrevBtn").disabled = tutorialStep === 0;
+      $("tutorialNextBtn").textContent = tutorialStep === TUTORIAL_STEPS.length - 1 ? "Got it, Start Learning" : "Next →";
+
+      const dots = $("tutorialDots");
+      dots.innerHTML = TUTORIAL_STEPS.map((_, idx) => `<button type="button" class="tutorial-dot ${idx === tutorialStep ? "active" : ""}" data-tidx="${idx}">Step ${idx + 1}</button>`).join("");
+      dots.querySelectorAll("[data-tidx]").forEach((b) => {
+        b.addEventListener("click", () => {
+          tutorialStep = Number(b.dataset.tidx);
+          renderTutorialStep();
+        });
+      });
+    }
+
+    function openTutorial(startStep = 0) {
+      tutorialStep = startStep;
+      renderTutorialStep();
+      $("tutorialModal").hidden = false;
+    }
+
+    function closeTutorial() {
+      $("tutorialModal").hidden = true;
+      localStorage.setItem(TUTORIAL_KEY, "1");
+    }
+
+    $("openTutorialBtn")?.addEventListener("click", () => openTutorial(0));
+    $("closeTutorialModal")?.addEventListener("click", closeTutorial);
+    $("tutorialSkipBtn")?.addEventListener("click", closeTutorial);
+    $("tutorialModal")?.addEventListener("click", (e) => { if (e.target.id === "tutorialModal") closeTutorial(); });
+    $("tutorialPrevBtn")?.addEventListener("click", () => {
+      if (tutorialStep > 0) {
+        tutorialStep -= 1;
+        renderTutorialStep();
+      }
+    });
+    $("tutorialNextBtn")?.addEventListener("click", () => {
+      if (tutorialStep < TUTORIAL_STEPS.length - 1) {
+        tutorialStep += 1;
+        renderTutorialStep();
+      } else {
+        closeTutorial();
+      }
+    });
+    if (!localStorage.getItem(TUTORIAL_KEY)) {
+      openTutorial(0);
+    }
+
     // Command Palette
     $("openCmdBtn")?.addEventListener("click", openCmd);
     $("cmdModal")?.addEventListener("click", (e) => { if (e.target.id === "cmdModal") closeCmd(); });
@@ -1074,6 +1170,7 @@
       if (e.key === "Escape") {
         closeCmd();
         $("newTrackModal").hidden = true;
+        $("tutorialModal").hidden = true;
         return;
       }
       if (state.activeWs === "vocab" && tag !== "input" && tag !== "textarea" && tag !== "select") {

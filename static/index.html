@@ -49,7 +49,7 @@
         </div>
 
         <div class="streak-pill" title="Daily study streak">
-          <span aria-hidden="true">🔥</span>
+          <span aria-hidden="true"></span>
           <span id="streakCount">0</span>
           <span class="streak-label">day</span>
         </div>
@@ -95,8 +95,12 @@
           </select>
         </label>
 
+        <button type="button" class="pill-btn btn-soft btn-xs" id="openTutorialBtn" title="How to use GuruMantra">
+          Guide
+        </button>
+
         <button type="button" class="theme-toggle" id="themeToggleBtn" title="Toggle Lavender Day / Midnight Academy">
-          <span id="themeIcon">🌙</span>
+          <span id="themeIcon">Dark</span>
         </button>
 
         <span class="status-pill" id="apiStatus" title="Sarvam AI readiness">
@@ -109,12 +113,12 @@
     <!-- 6-Workspace Tactile Navigation Bar -->
     <nav class="workspace-nav" aria-label="Academy Workspaces">
       <div class="workspace-nav-inner">
-        <button type="button" class="ws-tab active" data-ws="tracks">🗺️ Tracks &amp; Roadmap</button>
-        <button type="button" class="ws-tab" data-ws="lesson">📖 Micro-Lesson</button>
-        <button type="button" class="ws-tab" data-ws="vocab">🃏 Vocab SM-2 <span class="ws-badge" id="dueVocabBadge" hidden>0</span></button>
-        <button type="button" class="ws-tab" data-ws="tutor">💬 Socratic Tutor</button>
-        <button type="button" class="ws-tab" data-ws="practice">🎙️ Practice &amp; Prism</button>
-        <button type="button" class="ws-tab" data-ws="analytics">🏆 Trophies &amp; Stats</button>
+        <button type="button" class="ws-tab active" data-ws="tracks"> Tracks &amp; Roadmap</button>
+        <button type="button" class="ws-tab" data-ws="lesson"> Micro-Lesson</button>
+        <button type="button" class="ws-tab" data-ws="vocab">Vocab SM-2 <span class="ws-badge" id="dueVocabBadge" hidden>0</span></button>
+        <button type="button" class="ws-tab" data-ws="tutor"> Socratic Tutor</button>
+        <button type="button" class="ws-tab" data-ws="practice"> Practice &amp; Prism</button>
+        <button type="button" class="ws-tab" data-ws="analytics"> Trophies &amp; Stats</button>
       </div>
     </nav>
   </header>
@@ -123,7 +127,7 @@
     <!-- Active Track Context Strip -->
     <div class="active-track-strip" id="activeTrackStrip">
       <div class="ats-left">
-        <span class="ats-icon" id="atsIcon">🗣️</span>
+        <span class="ats-icon" id="atsIcon"></span>
         <div>
           <div class="ats-label">Active Quest <span class="ats-level" id="atsLevel">Beginner</span></div>
           <strong class="ats-name" id="atsName">Loading Academy…</strong>
@@ -132,7 +136,7 @@
       <div class="ats-right">
         <span class="ats-pill" id="atsProgress">0 / 5 Stops</span>
         <span class="ats-pill ats-xp" id="atsXp">0 XP</span>
-        <span class="ats-pill ats-cache" id="atsCacheBadge" title="SQLite cached Bulbul audio clips">🎧 0 cached</span>
+        <span class="ats-pill ats-cache" id="atsCacheBadge" title="SQLite cached Bulbul audio clips"> 0 cached</span>
         <a class="pill-btn btn-soft btn-xs" id="quickExportMd" href="#" download>↓ .md</a>
       </div>
     </div>
@@ -191,7 +195,7 @@
               <strong id="activeKeyPhrase" class="indic-text"></strong>
             </span>
             <button type="button" class="pill-btn btn-indigo btn-sm" id="jumpToLessonBtn">Open Lesson →</button>
-            <button type="button" class="pill-btn btn-teal btn-sm" id="markCompleteBtn">✓ Complete (+35 XP)</button>
+            <button type="button" class="pill-btn btn-teal btn-sm" id="markCompleteBtn"> Complete (+35 XP)</button>
           </div>
         </div>
       </div>
@@ -210,13 +214,13 @@
             </div>
             <div class="inline-actions">
               <div class="view-toggle" role="group" aria-label="Lesson view mode">
-                <button type="button" class="vt-btn active" id="viewSlidesBtn">🎞️ Slides</button>
-                <button type="button" class="vt-btn" id="viewCardBtn">📄 Full Card</button>
+                <button type="button" class="vt-btn active" id="viewSlidesBtn"> Slides</button>
+                <button type="button" class="vt-btn" id="viewCardBtn"> Full Card</button>
               </div>
               <button type="button" class="pill-btn btn-soft btn-sm" id="reloadLessonBtn">↻ Fresh Lesson</button>
               <button type="button" class="pill-btn btn-marigold btn-sm speak-btn" id="speakLessonBtn">
                 <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="btn-label">🔊 Listen</span>
+                <span class="btn-label"> Listen</span>
               </button>
             </div>
           </div>
@@ -246,7 +250,7 @@
                 <pre class="slide-highlight indic-text" id="slideHighlight" hidden></pre>
 
                 <div class="slide-check-box" id="slideCheckBox" hidden>
-                  <button type="button" class="pill-btn btn-teal btn-sm" id="revealSlideAnswerBtn">👁️ Reveal Answer</button>
+                  <button type="button" class="pill-btn btn-teal btn-sm" id="revealSlideAnswerBtn"> Reveal Answer</button>
                   <div class="slide-check-answer" id="slideCheckAnswer" hidden></div>
                 </div>
               </div>
@@ -256,9 +260,9 @@
                 <div class="slide-action-pair">
                   <button type="button" class="pill-btn btn-marigold btn-xs speak-btn" id="speakSlideBtn">
                     <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <span class="btn-label">🔊 Speak Slide</span>
+                    <span class="btn-label"> Speak Slide</span>
                   </button>
-                  <button type="button" class="pill-btn btn-coral btn-xs" id="translateSlideBtn">🌐 Translate Slide</button>
+                  <button type="button" class="pill-btn btn-coral btn-xs" id="translateSlideBtn"> Translate Slide</button>
                 </div>
                 <button type="button" class="pill-btn btn-indigo btn-sm" id="nextSlideBtn">Next Slide →</button>
               </div>
@@ -270,12 +274,12 @@
               <p class="lesson-explanation" id="lessonExplanation"></p>
 
               <div class="callout analogy-box" id="analogyBox" hidden>
-                <span class="callout-badge">💡 Everyday Analogy</span>
+                <span class="callout-badge"> Everyday Analogy</span>
                 <p id="lessonAnalogy"></p>
               </div>
 
               <div class="callout example-box" id="exampleBox" hidden>
-                <span class="callout-badge">🧪 Worked Example</span>
+                <span class="callout-badge"> Worked Example</span>
                 <pre id="lessonExample"></pre>
               </div>
             </div>
@@ -312,7 +316,7 @@
             placeholder="Paste any explanation or click a key term to translate & transliterate…"
           ></textarea>
           <div class="localize-btn-row">
-            <button type="button" class="pill-btn btn-coral btn-sm" id="localizeBtn">🌐 Translate &amp; Transliterate</button>
+            <button type="button" class="pill-btn btn-coral btn-sm" id="localizeBtn"> Translate &amp; Transliterate</button>
             <button type="button" class="pill-btn btn-soft btn-sm" id="localizeLessonBtn">Use Hook</button>
           </div>
 
@@ -322,7 +326,7 @@
                 <span>Native Script (<span id="nativeScriptLabel">Hindi</span>)</span>
                 <button type="button" class="mini-audio-btn speak-btn" id="speakNativeBtn">
                   <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span class="btn-label">🔊 Hear</span>
+                  <span class="btn-label"> Hear</span>
                 </button>
               </div>
               <p class="loc-text indic-text" id="localizedNativeText">Native script translation will appear here.</p>
@@ -342,7 +346,7 @@
           <div class="audio-showcase">
             <button type="button" class="pill-btn btn-indigo full-btn speak-btn" id="hearPronunciationBtn">
               <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="btn-label">🔊 Play Bulbul v3 Pronunciation</span>
+              <span class="btn-label"> Play Bulbul v3 Pronunciation</span>
             </button>
             <label class="pace-control">
               <span>Pace</span>
@@ -384,7 +388,7 @@
                 <div class="flip-roman" id="cardFrontRoman">Add a card or click a key term in a lesson!</div>
                 <button type="button" class="pill-btn btn-marigold btn-xs speak-btn card-audio-btn" id="cardSpeakFrontBtn">
                   <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span class="btn-label">🔊 Pronounce</span>
+                  <span class="btn-label"> Pronounce</span>
                 </button>
                 <span class="flip-hint">Click card or press <kbd>Space</kbd> to flip</span>
               </div>
@@ -472,10 +476,10 @@
           <div class="chat-feed chat-feed-tall" id="chatFeed" aria-live="polite"></div>
 
           <div class="hint-chips" id="hintChips">
-            <button type="button" class="hint-chip" data-msg="Give me a tiny hint for the active lesson.">💡 Tiny hint</button>
-            <button type="button" class="hint-chip" data-msg="Explain that with a playful everyday analogy.">✨ New analogy</button>
-            <button type="button" class="hint-chip" data-msg="Quiz me with one gentle warm-up question.">🎯 Quiz me</button>
-            <button type="button" class="hint-chip" data-msg="Add a helpful phrase cue in my native language.">🌐 Native cue</button>
+            <button type="button" class="hint-chip" data-msg="Give me a tiny hint for the active lesson."> Tiny hint</button>
+            <button type="button" class="hint-chip" data-msg="Explain that with a playful everyday analogy."> New analogy</button>
+            <button type="button" class="hint-chip" data-msg="Quiz me with one gentle warm-up question."> Quiz me</button>
+            <button type="button" class="hint-chip" data-msg="Add a helpful phrase cue in my native language."> Native cue</button>
           </div>
 
           <form class="chat-form" id="tutorForm">
@@ -488,14 +492,14 @@
           <span class="eyebrow eyebrow-coral">How GuruMantra Coaches</span>
           <h3 class="card-title">Hint-First Rules</h3>
           <ul class="coach-rules">
-            <li>🧠 <strong>SQLite Memory:</strong> Your full dialogue stays saved per track across sessions.</li>
-            <li>🔎 <strong>FTS5 Recall:</strong> Every reply pulls matching lessons &amp; vocab cards as context.</li>
-            <li>🔊 <strong>Listen Aloud:</strong> Tap <em>Hear Mentor</em> on any reply to play cached Bulbul v3 audio.</li>
-            <li>🌱 <strong>No Spoilers:</strong> You get warm nudges &amp; analogies so every "aha!" feels earned.</li>
+            <li> <strong>SQLite Memory:</strong> Your full dialogue stays saved per track across sessions.</li>
+            <li> <strong>FTS5 Recall:</strong> Every reply pulls matching lessons &amp; vocab cards as context.</li>
+            <li> <strong>Listen Aloud:</strong> Tap <em>Hear Mentor</em> on any reply to play cached Bulbul v3 audio.</li>
+            <li> <strong>No Spoilers:</strong> You get warm nudges &amp; analogies so every "aha!" feels earned.</li>
           </ul>
           <div class="mentor-quick-actions">
             <button type="button" class="pill-btn btn-coral full-btn btn-sm" id="tutorLaunchFeynmanBtn">
-              ⚡ Try Cross-Skill Feynman Challenge
+               Try Cross-Skill Feynman Challenge
             </button>
             <button type="button" class="pill-btn btn-soft full-btn btn-sm" id="tutorBackToLessonBtn">
               ← Review Current Micro-Lesson
@@ -516,9 +520,9 @@
             <h2 class="card-title">Test Mastery &amp; Unlock Rewards</h2>
           </div>
           <div class="lab-tabs" role="tablist">
-            <button type="button" class="lab-tab active" data-tab="write">✍️ Type Grader</button>
-            <button type="button" class="lab-tab" data-tab="speak">🎙️ Voice Check</button>
-            <button type="button" class="lab-tab" data-tab="feynman">⚡ Cross-Skill Feynman</button>
+            <button type="button" class="lab-tab active" data-tab="write"> Type Grader</button>
+            <button type="button" class="lab-tab" data-tab="speak"> Voice Check</button>
+            <button type="button" class="lab-tab" data-tab="feynman"> Cross-Skill Feynman</button>
           </div>
         </div>
 
@@ -532,7 +536,7 @@
               </div>
               <textarea id="practiceAnswerInput" class="tactile-input tactile-textarea" rows="4" placeholder="Write your answer in your own words (1–3 sentences)…"></textarea>
               <div class="practice-actions">
-                <button type="button" class="pill-btn btn-teal" id="gradeBtn">⚡ Grade + Run Prism Judge</button>
+                <button type="button" class="pill-btn btn-teal" id="gradeBtn"> Grade + Run Prism Judge</button>
                 <span class="hint-inline">Score 50+ to auto-complete this stepping stone &amp; earn XP!</span>
               </div>
               <div class="feedback-card" id="gradeFeedback" hidden>
@@ -558,7 +562,7 @@
                   <span class="drill-label">Phrase to Speak Aloud</span>
                   <button type="button" class="mini-audio-btn speak-btn" id="playTargetPhraseBtn">
                     <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <span class="btn-label">🔊 Hear Target</span>
+                    <span class="btn-label"> Hear Target</span>
                   </button>
                 </div>
                 <input type="text" id="expectedPhraseInput" class="tactile-input target-phrase-input indic-text" placeholder="Type or pick any phrase to practice speaking…" />
@@ -586,7 +590,7 @@
               <div class="mic-stage">
                 <button type="button" class="mic-button" id="micBtn" aria-label="Start or stop voice recording">
                   <span class="mic-ring" aria-hidden="true"></span>
-                  <span class="mic-icon" id="micIcon">🎙️</span>
+                  <span class="mic-icon" id="micIcon"></span>
                 </button>
                 <div class="mic-info">
                   <strong id="micStatusTitle">Tap the mic and speak clearly</strong>
@@ -594,7 +598,7 @@
                   <div class="mic-upload-row">
                     <span class="record-timer" id="recordTimer" hidden>0:00</span>
                     <label class="upload-pill">
-                      📎 Upload audio file
+                       Upload audio file
                       <input type="file" id="audioFileInput" accept="audio/*" hidden />
                     </label>
                   </div>
@@ -632,7 +636,7 @@
               </div>
               <textarea id="feynmanExplanationInput" class="tactile-input tactile-textarea" rows="4" placeholder="How would you explain this concept using an analogy from the second skill?"></textarea>
               <div class="practice-actions">
-                <button type="button" class="pill-btn btn-coral" id="feynmanBtn">🔥 Judge My Bridge (+XP)</button>
+                <button type="button" class="pill-btn btn-coral" id="feynmanBtn"> Judge My Bridge (+XP)</button>
               </div>
               <div class="feedback-card" id="feynmanFeedback" hidden>
                 <div class="score-row">
@@ -645,7 +649,7 @@
                   </div>
                 </div>
                 <div class="callout analogy-box" style="margin-top:12px;">
-                  <span class="callout-badge">✨ Polished Bridge</span>
+                  <span class="callout-badge"> Polished Bridge</span>
                   <p id="feynmanRefined"></p>
                 </div>
               </div>
@@ -746,7 +750,7 @@
   <div class="modal-backdrop" id="newTrackModal" hidden>
     <div class="modal-card">
       <div class="modal-head">
-        <h3>✨ Forge a New Skill Track</h3>
+        <h3> Forge a New Skill Track</h3>
         <button type="button" class="modal-close" id="closeNewTrackModal" aria-label="Close">×</button>
       </div>
       <form id="newTrackForm" class="stack-form">
@@ -757,7 +761,7 @@
         <div class="two-col">
           <label class="field-block">
             <span>Icon Emoji</span>
-            <input type="text" id="newSkillIcon" class="tactile-input" value="🚀" maxlength="6" />
+            <input type="text" id="newSkillIcon" class="tactile-input" value="SK" maxlength="6" />
           </label>
           <label class="field-block">
             <span>Level</span>
@@ -796,9 +800,41 @@
           </label>
         </div>
         <button type="submit" class="pill-btn btn-indigo full-btn" id="createTrackSubmitBtn">
-          ✨ Generate 7-Step AI Roadmap &amp; Save
+           Generate 7-Step AI Roadmap &amp; Save
         </button>
       </form>
+    </div>
+  </div>
+
+  <!-- Beginner Quick-Start Tutorial Modal -->
+  <div class="modal-backdrop" id="tutorialModal" hidden>
+    <div class="modal-card tutorial-card" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow eyebrow-teal" id="tutorialStepBadge">Step 1 of 4 · Quick Start</span>
+          <h3 class="card-title" id="tutorialTitle">Welcome to GuruMantra Studio</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeTutorialModal" aria-label="Close tutorial">✕</button>
+      </div>
+
+      <div class="tutorial-progress-track">
+        <div class="tutorial-progress-fill" id="tutorialProgressFill" style="width: 25%"></div>
+      </div>
+
+      <div class="tutorial-body">
+        <p class="tutorial-lead" id="tutorialDesc"></p>
+        <ul class="tutorial-points" id="tutorialPoints"></ul>
+      </div>
+
+      <div class="tutorial-dots" id="tutorialDots"></div>
+
+      <div class="tutorial-footer">
+        <button type="button" class="pill-btn btn-soft btn-sm" id="tutorialPrevBtn">← Back</button>
+        <div class="tutorial-footer-right">
+          <button type="button" class="pill-btn btn-soft btn-sm" id="tutorialSkipBtn">Skip</button>
+          <button type="button" class="pill-btn btn-indigo btn-sm" id="tutorialNextBtn">Next →</button>
+        </div>
+      </div>
     </div>
   </div>
 

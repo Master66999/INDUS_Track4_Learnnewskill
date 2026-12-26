@@ -406,7 +406,7 @@ class TrackCreateRequest(BaseModel):
     name: str = Field(..., min_length=1, max_length=120)
     level: str = Field(default="Beginner", max_length=40)
     native_language: str = Field(default="hi-IN", max_length=16)
-    icon: str = Field(default="✨", max_length=8)
+    icon: str = Field(default="SK", max_length=8)
     color: str = Field(default="#4F46E5", max_length=16)
     description: str = Field(default="", max_length=400)
 
@@ -425,7 +425,7 @@ class RoadmapRequest(BaseModel):
     level: str = Field(default="Beginner", max_length=40)
     native_language: str = Field(default="hi-IN", max_length=16)
     track_id: Optional[str] = Field(default=None, max_length=80)
-    icon: str = Field(default="✨", max_length=8)
+    icon: str = Field(default="SK", max_length=8)
     color: str = Field(default="#4F46E5", max_length=16)
     save: bool = Field(default=True)
 
@@ -653,7 +653,7 @@ def create_roadmap(req: RoadmapRequest) -> Dict[str, Any]:
         else:
             saved_track = db.create_track(
                 name=req.skill, level=req.level, native_language=lang,
-                icon=req.icon or "✨", color=req.color or "#4F46E5",
+                icon=req.icon or "SK", color=req.color or "#4F46E5",
                 description=description, nodes=nodes[:7],
             )
 
