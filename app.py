@@ -1278,6 +1278,9 @@ def serve_index() -> FileResponse:
 
 
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+from invention import router as invention_router
+app.include_router(invention_router)
+
 if STATIC_DIR.is_dir():
     app.mount("/", StaticFiles(directory=str(STATIC_DIR), html=True), name="root_static")
 
